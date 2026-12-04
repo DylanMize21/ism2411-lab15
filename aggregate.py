@@ -42,3 +42,54 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_trend.png")
 
 plt.show()
+
+#--EXERCISE 3--
+plt.figure(figsize=(8, 5))
+
+plt.hist(df["revenue"], bins=20, edgecolor="black")
+
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue")
+plt.ylabel("Number of Orders")
+
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+
+mean_revenue = df["revenue"].mean()
+median_revenue = df["revenue"].median()
+
+print("\nExercise 3: Order Revenue Distribution")
+print("Mean Revenue:", round(mean_revenue, 2))
+print("Median Revenue:", round(median_revenue, 2))
+
+if mean_revenue > median_revenue:
+    print("The distribution is likely right skewed.")
+elif mean_revenue < median_revenue:
+    print("The distribution is likely left skewed.")
+else:
+    print("The mean and median are equal.")
+
+#--EXERCISE 4 My question: Which product category generates the most revenue?
+
+category_revenue = df.groupby("product_category")["revenue"].sum()
+category_revenue = category_revenue.sort_values(ascending=False)
+
+print("\nExercise 4: Revenue by Product Category")
+print(category_revenue)
+
+plt.figure(figsize=(9, 5))
+
+category_revenue.plot(kind="barh", title="Revenue by Product Category")
+
+plt.xlabel("Total Revenue")
+plt.ylabel("Product Category")
+plt.tight_layout()
+
+plt.savefig("charts/q4_custom.png")
+plt.show()
+
+print("Top Revenue Category:", category_revenue.index[0])
+print("Top Category Revenue:", round(category_revenue.iloc[0], 2))
+
+
